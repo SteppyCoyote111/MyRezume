@@ -105,47 +105,92 @@
   }
   .play-link:hover{color:#a7f3b7; text-decoration:underline}
 
-  /* ==== СТИЛИ ДЛЯ ВИДЕО И ГАЛЕРЕИ ==== */
+  /* ==== СТИЛИ ДЛЯ ВИДЕО ==== */
   .video-container {
     display: flex;
     gap: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     flex-wrap: wrap; /* На мобильных видео будут друг под другом */
+    justify-content: center;
   }
   .video-item {
     flex: 1;
-    min-width: 300px; /* Чтобы видео не сжимались слишком сильно */
+    min-width: 250px; /* Позволяет вертикальному видео быть уже */
     background: #000;
     border-radius: 8px;
     overflow: hidden;
     border: 1px solid var(--border);
     position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
   .video-item video {
     display: block;
+    max-width: 100%;
+    max-height: 450px; /* Ограничиваем высоту, чтобы вертикальное видео не было гигантским */
     width: 100%;
-    height: auto;
+    object-fit: contain; /* Вписывает видео целиком без обрезки */
     outline: none;
   }
-  
+
+  /* ==== СТИЛИ ДЛЯ ГАЛЕРЕИ (Скриншоты) ==== */
   .gallery-wrapper {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 10px;
+    /* Даем картинкам много места: на ПК будет 2 колонки, на телефоне 1 */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 20px;
   }
   .gallery-wrapper img {
     width: 100%;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 8px;
+    height: auto; /* Автоматическая высота сохраняет пропорции */
+    border-radius: 12px;
     border: 1px solid var(--border);
-    transition: transform 0.2s, border-color 0.2s;
-    cursor: pointer;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: zoom-in; /* Курсор в виде лупы */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
   }
   .gallery-wrapper img:hover {
-    transform: scale(1.02);
+    transform: translateY(-4px);
     border-color: var(--accent);
+    box-shadow: 0 8px 25px rgba(79,140,255,0.2);
   }
+
+  /* ==== СТИЛИ ДЛЯ ЛАЙТБОКСА (Увеличение фото) ==== */
+  .lightbox {
+    display: none; /* Скрыто по умолчанию */
+    position: fixed;
+    z-index: 1000;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(10, 12, 16, 0.95); /* Темный фон */
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .lightbox.active {
+    display: flex;
+    opacity: 1;
+  }
+  .lightbox img {
+    max-width: 95%;
+    max-height: 90%;
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    object-fit: contain;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 20px; right: 30px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .lightbox-close:hover { color: var(--accent); }
 
   /* Skills */
   .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; align-items: start;}
@@ -198,22 +243,12 @@
       border: 1px solid var(--border) !important;
     }
 
-    .company-header-group {
+    .company-header-group, .project, .skills-section, .portfolio-section {
       break-inside: avoid !important;
       page-break-inside: avoid !important;
-    }
-
-    .project { 
-      break-inside: avoid !important; 
-      page-break-inside: avoid !important; 
     }
 
     h2 { break-after: avoid; page-break-after: avoid; }
-
-    .skills-section, .portfolio-section {
-      break-inside: avoid !important;
-      page-break-inside: avoid !important;
-    }
 
     .project-panel {
       display: block !important; 
@@ -241,9 +276,12 @@
       break-inside: avoid !important;
       page-break-inside: avoid !important;
     }
+    .gallery-wrapper {
+      grid-template-columns: 1fr 1fr !important; /* В PDF по 2 картинки в ряд */
+    }
     .gallery-wrapper img {
       height: auto;
-      aspect-ratio: 16/9;
+      border-radius: 8px;
     }
 
     section{margin-top:24px}
@@ -462,7 +500,7 @@
         <div class="project-inner">
           <p style="margin-bottom: 15px;">Демонстрация игрового процесса и элементы интерфейса из реализованных проектов.</p>
           
-          <!-- ДВА ВИДЕО -->
+          <!-- ДВА ВИДЕО (Адаптивные) -->
           <div class="video-container">
             <div class="video-item">
               <video controls playsinline preload="metadata">
@@ -478,18 +516,24 @@
             </div>
           </div>
 
-          <!-- ГАЛЕРЕЯ ИЗ 5 ФОТО -->
+          <!-- ГАЛЕРЕЯ ИЗ 5 ФОТО (Крупные с кликом) -->
           <div class="gallery-wrapper">
-            <img src="1.jpg" alt="Скриншот 1">
-            <img src="2.jpg" alt="Скриншот 2">
-            <img src="3.jpg" alt="Скриншот 3">
-            <img src="4.jpg" alt="Скриншот 4">
-            <img src="5.jpg" alt="Скриншот 5">
+            <img src="1.jpg" alt="Скриншот 1" onclick="openLightbox(this.src)">
+            <img src="2.jpg" alt="Скриншот 2" onclick="openLightbox(this.src)">
+            <img src="3.jpg" alt="Скриншот 3" onclick="openLightbox(this.src)">
+            <img src="4.jpg" alt="Скриншот 4" onclick="openLightbox(this.src)">
+            <img src="5.jpg" alt="Скриншот 5" onclick="openLightbox(this.src)">
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- ЛАЙТБОКС (Окно для просмотра фото) -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="Увеличенный скриншот">
+  </div>
   <!-- ========================================================== -->
 
   <!-- Блок навыков -->
@@ -579,9 +623,27 @@
 </div>
 
 <script>
+  // Скрипт для аккордеонов
   function toggle(btn){
     const proj = btn.closest('.project');
     proj.classList.toggle('open');
+  }
+
+  // Скрипт для лайтбокса (увеличение фото)
+  function openLightbox(src) {
+    const lightbox = document.getElementById('lightbox');
+    const img = document.getElementById('lightbox-img');
+    img.src = src;
+    lightbox.classList.add('active');
+    // Блокируем скролл страницы, пока открыто фото
+    document.body.style.overflow = 'hidden'; 
+  }
+
+  function closeLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    lightbox.classList.remove('active');
+    // Возвращаем скролл
+    document.body.style.overflow = ''; 
   }
 </script>
 </body>
