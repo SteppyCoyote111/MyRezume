@@ -204,7 +204,7 @@
 
     h2 { break-after: avoid; page-break-after: avoid; }
 
-    .skills-section {
+    .skills-section, .portfolio-section {
       break-inside: avoid !important;
       page-break-inside: avoid !important;
     }
@@ -235,13 +235,14 @@
     .video-wrapper {
       break-inside: avoid !important;
       margin-bottom: 10px;
+      /* В PDF видео будет выглядеть как статичная обложка (Poster) */
     }
     .gallery-wrapper {
       break-inside: avoid !important;
       page-break-inside: avoid !important;
     }
     .gallery-wrapper img {
-      height: auto; /* Чтобы картинки не сплющивались в PDF */
+      height: auto;
       aspect-ratio: 16/9;
     }
 
@@ -449,7 +450,7 @@
   </section>
 
   <!-- ================= НОВЫЙ РАЗДЕЛ ПОРТФОЛИО ================= -->
-  <section>
+  <section class="portfolio-section">
     <h2>Портфолио</h2>
     
     <div class="project">
@@ -461,10 +462,10 @@
         <div class="project-inner">
           <p style="margin-bottom: 10px;">Демонстрация игрового процесса и элементы интерфейса из реализованных проектов.</p>
           
-          <!-- ВИДЕО (Замените demo.mp4 и poster.jpg на свои файлы) -->
+          <!-- ВИДЕО -->
           <div class="video-wrapper">
             <video controls playsinline poster="https://via.placeholder.com/800x450/181b22/4f8cff?text=Нажмите+Play+для+просмотра">
-              <source src="demo.mp4" type="video/mp4">
+              <source src="22000856074976.mp4" type="video/mp4">
               Ваш браузер не поддерживает встроенное видео.
             </video>
           </div>
