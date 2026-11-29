@@ -182,18 +182,20 @@
     :root { --bg: #0f1115; --card: #181b22; --card2: #1f232c; --text: #e8eaed; --muted: #9aa0a6; --border: #2a2f3a; --accent: #4f8cff; }
     body { background: var(--bg) !important; color: var(--text) !important; padding: 20px; }
     .wrap{padding:0; max-width:100%}
-    .btn, .chevron{display:none !important}
+    
+    /* Скрываем кнопки, стрелки и ВЕСЬ БЛОК ПОРТФОЛИО */
+    .btn, .chevron, .portfolio-section { display: none !important; }
+
     .company, .skill-card { background: var(--card) !important; box-shadow: none !important; border: 1px solid var(--border) !important; }
     .project { background: var(--card2) !important; border: 1px solid var(--border) !important; }
-    .company-header-group, .project, .skills-section, .portfolio-section { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .company-header-group, .project, .skills-section { break-inside: avoid !important; page-break-inside: avoid !important; }
     h2 { break-after: avoid; page-break-after: avoid; }
     .project-panel { display: block !important; grid-template-rows: 1fr !important; max-height: none !important; }
     .project-inner { overflow: visible !important; padding: 0 16px 16px 16px !important; color: var(--text) !important; opacity: 1 !important; }
     a { color: var(--accent) !important; text-decoration: none; }
     .play-link { color: #7ee787 !important; }
     .tag { color: var(--accent) !important; border-color: rgba(79,140,255,.3) !important; background: rgba(79,140,255,.1) !important; }
-    .media-grid { break-inside: avoid !important; page-break-inside: avoid !important; }
-    .media-item img { height: auto; }
+    
     section{margin-top:24px}
     .skills-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 16px !important; }
     .skill-card h3 { color: var(--accent) !important; }
@@ -394,6 +396,7 @@
   </section>
 
   <!-- ================= РАЗДЕЛ ПОРТФОЛИО ================= -->
+  <!-- Добавлен класс portfolio-section, который скрывается при печати -->
   <section class="portfolio-section">
     <h2>Портфолио</h2>
     
@@ -422,12 +425,12 @@
               </video>
             </div>
 
-            <!-- КАРТИНКА 1 (Вертикальная, магазин) -->
+            <!-- КАРТИНКА 1 -->
             <div class="media-item">
               <img src="1.jpg" alt="Скриншот 1" onclick="openLightbox(this.src)">
             </div>
 
-            <!-- КАРТИНКА 2 (Горизонтальная, Merge Blast) -->
+            <!-- КАРТИНКА 2 -->
             <div class="media-item">
               <img src="2.jpg" alt="Скриншот 2" onclick="openLightbox(this.src)">
             </div>
