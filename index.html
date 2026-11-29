@@ -109,19 +109,24 @@
   .video-wrapper {
     position: relative;
     width: 100%;
-    border-radius: 8px;
+    padding-bottom: 56.25%; /* Соотношение сторон 16:9 */
+    height: 0;
     overflow: hidden;
+    border-radius: 8px;
     margin-top: 10px;
     margin-bottom: 16px;
     background: #000;
     border: 1px solid var(--border);
   }
-  .video-wrapper video {
-    display: block;
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: auto;
-    outline: none;
+    height: 100%;
+    border: none;
   }
+  
   .gallery-wrapper {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -461,12 +466,13 @@
         <div class="project-inner">
           <p style="margin-bottom: 10px;">Демонстрация игрового процесса и элементы интерфейса из реализованных проектов.</p>
           
-          <!-- ВИДЕО (Локальный файл в репозитории) -->
+          <!-- ВИДЕО С GOOGLE ДИСКА -->
           <div class="video-wrapper">
-            <video controls playsinline preload="metadata">
-              <source src="gameplay.mp4" type="video/mp4">
-              Ваш браузер не поддерживает встроенное видео.
-            </video>
+            <iframe 
+              src="https://drive.google.com/file/d/14ofnStrLb5B3FTaM2eYGc-wFaS_oL-8L/preview" 
+              allow="autoplay; encrypted-media" 
+              allowfullscreen>
+            </iframe>
           </div>
 
           <!-- ГАЛЕРЕЯ (Замените ссылки на свои картинки) -->
