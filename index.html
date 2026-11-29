@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Жбанов Максим — Unity Developer</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#181b22; --card2:#1f232c; --text:#e8eaed;
+    --muted:#9aa0a6; --accent:#4f8cff; --accent2:#7c5cff; --border:#2a2f3a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:32px 20px 80px}
+
+  /* Header */
+  header{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:8px}
+  h1{margin:0; font-size:30px; letter-spacing:-.5px}
+  .role{color:var(--accent); font-weight:600; margin-top:4px}
+  .contacts{color:var(--muted); font-size:14px; margin-top:8px; display: flex; gap: 8px; flex-wrap: wrap;}
+  .contacts a{color:var(--muted); text-decoration:none; border-bottom:1px dotted var(--border); transition: color 0.2s, border-color 0.2s;}
+  .contacts a:hover{color:var(--accent); border-bottom-color:var(--accent);}
+
+  .btn{
+    cursor:pointer; border:none; border-radius:10px; padding:11px 18px; font-weight:600; font-size:14px;
+    color:#fff; background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 6px 20px rgba(79,140,255,.25); transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(79,140,255,.4)}
+  .btn:active{transform:translateY(0);}
+
+  section{margin-top:34px}
+  h2{
+    font-size:13px; text-transform:uppercase; letter-spacing:1.2px;
+    color:var(--muted); margin:0 0 14px; padding-bottom:8px; border-bottom:1px solid var(--border);
+  }
+
+  /* Summary */
+  .summary{color:var(--text); opacity:.9}
+
+  /* Company Cards */
+  .company{
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:18px 20px; margin-bottom:14px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .company:hover{border-color: #3a4150; box-shadow: 0 4px 20px rgba(0,0,0,0.2);}
+  
+  .company-header-group { display: block; }
+
+  .company-head{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline}
+  .company-name{font-weight:700; font-size:17px}
+  .company-role{color:var(--accent); font-size:14px; font-weight:600}
+  .period{color:var(--muted); font-size:13px; white-space:nowrap}
+
+  /* Accordion */
+  .project{
+    margin-top:14px; background:var(--card2); border:1px solid var(--border); border-radius:12px; overflow:hidden;
+    transition: background-color 0.2s;
+  }
+  .project:hover{background:#232833;}
+  .project-btn{
+    width:100%; text-align:left; background:none; border:none; color:var(--text);
+    padding:14px 16px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px;
+    font-size:15px; font-weight:600; font-family:inherit;
+  }
+  .project-btn .chevron{transition:transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); color:var(--muted); flex-shrink:0}
+  .project.open .project-btn .chevron{transform:rotate(180deg); color: var(--accent);}
+  
+  .project-panel{
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .project.open .project-panel{
+    grid-template-rows: 1fr;
+  }
+  .project-inner{
+    overflow: hidden;
+    padding:0 16px;
+    font-size:14px; color:#cdd2d9;
+    transition: padding 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .project.open .project-inner{padding: 0 16px 16px 16px;}
+  
+  .project-inner ul{margin:8px 0 0; padding-left:20px}
+  .project-inner li{margin:4px 0}
+  
+  .tag{
+    display:inline-block; font-size:12px; color:var(--accent);
+    background:rgba(79,140,255,.12); border:1px solid rgba(79,140,255,.25);
+    border-radius:999px; padding:2px 10px; margin:2px 4px 2px 0;
+    transition: transform 0.2s;
+  }
+  .tag:hover{transform: translateY(-1px); background:rgba(79,140,255,.2);}
+  
+  .play-link{
+    display:inline-flex; align-items:center; gap:6px; margin-top:10px;
+    color:#7ee787; text-decoration:none; font-weight:600; font-size:14px;
+    transition: color 0.2s;
+  }
+  .play-link:hover{color:#a7f3b7; text-decoration:underline}
+
+  /* ==== СТИЛИ ДЛЯ ВИДЕО И ГАЛЕРЕИ ==== */
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+    margin-bottom: 16px;
+    background: #000;
+    border: 1px solid var(--border);
+  }
+  .video-wrapper video {
+    display: block;
+    width: 100%;
+    height: auto;
+    outline: none;
+  }
+  .gallery-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .gallery-wrapper img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .gallery-wrapper img:hover {
+    transform: scale(1.02);
+    border-color: var(--accent);
+  }
+
+  /* Skills */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; align-items: start;}
+  .skill-card{
+    background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .skill-card:hover{transform: translateY(-2px); border-color: #3a4150;}
+  .skill-card h3{margin:0 0 8px; font-size:13px; color:var(--accent); text-transform: uppercase; letter-spacing: 0.5px;}
+  .skill-card ul{margin:0; padding-left: 18px; font-size:13.5px; color:#cdd2d9;}
+  .skill-card li{margin-bottom:4px;}
+
+  footer{margin-top:40px; text-align:center; color:var(--muted); font-size:12.5px}
+
+  /* =========================================
+     ПРАВИЛА ДЛЯ ГЕНЕРАЦИИ PDF (ПЕЧАТИ)
+     ========================================= */
+  @media print{
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --card2: #1f232c;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --border: #2a2f3a;
+      --accent: #4f8cff;
+    }
+
+    body { 
+      background: var(--bg) !important; 
+      color: var(--text) !important;
+      padding: 20px;
+    }
+    .wrap{padding:0; max-width:100%}
+    
+    .btn, .chevron{display:none !important}
+
+    .company, .skill-card { 
+      background: var(--card) !important; 
+      box-shadow: none !important; 
+      border: 1px solid var(--border) !important;
+    }
+    .project {
+      background: var(--card2) !important;
+      border: 1px solid var(--border) !important;
+    }
+
+    .company-header-group {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    .project { 
+      break-inside: avoid !important; 
+      page-break-inside: avoid !important; 
+    }
+
+    h2 { break-after: avoid; page-break-after: avoid; }
+
+    .skills-section {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    .project-panel {
+      display: block !important; 
+      grid-template-rows: 1fr !important;
+      max-height: none !important;
+    }
+    
+    .project-inner {
+      overflow: visible !important; 
+      padding: 0 16px 16px 16px !important;
+      color: var(--text) !important;
+      opacity: 1 !important;
+    }
+    
+    a { color: var(--accent) !important; text-decoration: none; }
+    .play-link { color: #7ee787 !important; }
+    
+    .tag {
+      color: var(--accent) !important; 
+      border-color: rgba(79,140,255,.3) !important; 
+      background: rgba(79,140,255,.1) !important;
+    }
+
+    /* Фиксы для видео и картинок в PDF */
+    .video-wrapper {
+      break-inside: avoid !important;
+      margin-bottom: 10px;
+    }
+    .gallery-wrapper {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+    .gallery-wrapper img {
+      height: auto; /* Чтобы картинки не сплющивались в PDF */
+      aspect-ratio: 16/9;
+    }
+
+    section{margin-top:24px}
+    
+    .skills-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 16px !important;
+    }
+    .skill-card h3 { color: var(--accent) !important; }
+    .skill-card ul { color: var(--text) !important; font-size: 13px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Жбанов Максим</h1>
+      <div class="role">Unity Developer · мобильные игры (Android / iOS / Web / Steam)</div>
+      <div class="contacts">
+        <a href="mailto:xusagi.c.y@mail.ru">📧 xusagi.c.y@mail.ru</a> ·
+        <a href="tel:+79883149899">📱 +7 988 314-98-99</a> ·
+        <a href="https://t.me/SoulEaterEEE" target="_blank">✈️ @SoulEaterEEE</a>
+      </div>
+    </div>
+    <button class="btn" onclick="window.print()">⬇ Скачать PDF</button>
+  </header>
+
+  <section>
+    <h2>О себе</h2>
+    <p class="summary">
+      Unity-разработчик с коммерческим опытом в мобильном геймдеве. Работал как в небольших продуктовых командах (3–5 человек), так и в крупных распределённых командах (10+ специалистов) над live-проектами с многотысячной аудиторией. 
+      Специализация: геймплейные системы, UI, интеграции SDK (реклама, аналитика, IAP), оптимизация под слабые устройства, серверное взаимодействие и мультиплеер. 
+      Имею опыт разработки на <b>Unity DOTS (ECS, Job System, Burst Compiler)</b> для высоконагруженных сценариев. 
+      Порт-опыт: Android, Web (Яндекс Игры), Steam.
+    </p>
+  </section>
+
+  <section>
+    <h2>Опыт работы</h2>
+
+    <!-- Game Development Studio -->
+    <div class="company">
+      <div class="company-header-group">
+        <div class="company-head">
+          <div>
+            <div class="company-name">Game Development Studio (XDev)</div>
+            <div class="company-role">Unity Developer</div>
+          </div>
+          <div class="period">Сентябрь 2024 — Октябрь 2026 (≈ 2 года 1 мес.)</div>
+        </div>
+        <p style="font-size:13.5px; color:var(--muted); margin:-4px 0 10px;">
+          Студия-партнёр по разработке (Work-for-Hire / External Development Partner) для издателей и игровых команд. 
+          Вёл проекты полного цикла — от прототипа до релиза и портирования.
+        </p>
+
+        <!-- 1. House Builder -->
+        <div class="project">
+          <button class="project-btn" onclick="toggle(this)">
+            <span>🎮 House Builder — строительный тайкун</span>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="project-panel">
+            <div class="project-inner">
+              <p><b>Жанр:</b> building / tycoon sim<br>
+              <b>Платформа:</b> Android (Google Play)</p>
+              <p><b>Моя роль / вклад:</b></p>
+              <ul>
+                <li>Разработка с нуля: система строительства, управления ресурсами и финансами</li>
+                <li>UI-система, локализация, внутриигровая экономика</li>
+                <li>Оптимизация и подготовка к релизу</li>
+              </ul>
+              <p style="margin-top:10px">
+                <span class="tag">Unity</span><span class="tag">C#</span>
+                <span class="tag">uGUI</span><span class="tag">Unity Ads</span>
+              </p>
+              <a class="play-link" href="https://play.google.com/store/apps/details?id=dasi.pr27.mansionbuilder" target="_blank" rel="noopener">▶ Открыть в Google Play</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Rich Dad 2 -->
+      <div class="project">
+        <button class="project-btn" onclick="toggle(this)">
+          <span>🎮 Rich Dad 2 — симулятор жизни (мультиплеер)</span>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="project-panel">
+          <div class="project-inner">
+            <p><b>Жанр:</b> life sim / multiplayer<br>
+            <b>Платформа:</b> Android (Google Play)</p>
+            <p><b>Моя роль / вклад:</b></p>
+            <ul>
+              <li>Разработка с нуля и доработка текущих систем: геймплей, прогрессия, экономика</li>
+              <li>Серверное взаимодействие и мультиплеер (HTTP, синхронизация)</li>
+              <li>Интеграция рекламы, Google Play Billing (IAP)</li>
+              <li>Портирование на Web (Яндекс Игры) и подготовка сборок для Steam</li>
+            </ul>
+            <p style="margin-top:10px">
+              <span class="tag">Unity</span><span class="tag">C#</span>
+              <span class="tag">Client-Server</span><span class="tag">HTTP</span>
+              <span class="tag">Google Billing</span><span class="tag">WebGL</span>
+            </p>
+            <a class="play-link" href="https://play.google.com/store/apps/details?id=com.softconstructor.richdad&hl=ru&gl=US" target="_blank" rel="noopener">▶ Открыть в Google Play</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Hunt Master -->
+      <div class="project">
+        <button class="project-btn" onclick="toggle(this)">
+          <span>🎮 Hunt Master — симулятор охоты и лагеря</span>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="project-panel">
+          <div class="project-inner">
+            <p><b>Жанр:</b> hunting / camp management sim<br>
+            <b>Платформа:</b> Android (Google Play)</p>
+            <p><b>Моя роль / вклад:</b></p>
+            <ul>
+              <li>Реализация механик охоты, прокачки снаряжения и развития лагеря</li>
+              <li>Физика (стрелы, взаимодействие с окружением), 2D/3D-сцены</li>
+              <li>Баланс экономики и прогрессии, интеграция рекламных SDK</li>
+            </ul>
+            <p style="margin-top:10px">
+              <span class="tag">Unity</span><span class="tag">C#</span>
+              <span class="tag">Physics</span><span class="tag">2D/3D</span>
+              <span class="tag">AdMob</span>
+            </p>
+            <a class="play-link" href="https://play.google.com/store/apps/details?id=dasi.pr13.hunter" target="_blank" rel="noopener">▶ Открыть в Google Play</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NDK Game -->
+    <div class="company">
+      <div class="company-header-group">
+        <div class="company-head">
+          <div>
+            <div class="company-name">NDK Game</div>
+            <div class="company-role">Unity Developer</div>
+          </div>
+          <div class="period">Июнь 2023 — Август 2024 (≈ 1 год 2 мес.)</div>
+        </div>
+
+        <!-- 1. Block World 3D -->
+        <div class="project">
+          <button class="project-btn" onclick="toggle(this)">
+            <span>🎮 Block World 3D — sandbox / craft / survival</span>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="project-panel">
+            <div class="project-inner">
+              <p><b>Жанр:</b> open-world sandbox (craft / build / survival / creative), мультиплеер<br>
+              <b>Платформа:</b> Android (Google Play), ~83 тыс. оценок</p>
+              <p><b>Моя роль / вклад:</b></p>
+              <ul>
+                <li>Поддержка и расширение геймплейных режимов: Craft, Build, Survival, Creative, Adventure</li>
+                <li>Доработка системы строительства и редактора дизайна</li>
+                <li>Правка багов, улучшение сетевого взаимодействия и отзывчивости UI</li>
+                <li>Участие в сезонных обновлениях (например, Summer Splash: новые карты, скины, блоки)</li>
+              </ul>
+              <p style="margin-top:10px">
+                <span class="tag">Unity</span><span class="tag">C#</span>
+                <span class="tag">Addressables</span><span class="tag">URP</span>
+                <span class="tag">Firebase</span><span class="tag">AdMob</span>
+              </p>
+              <a class="play-link" href="https://play.google.com/store/apps/details?id=com.blockgamesstudio.blockworld3d" target="_blank" rel="noopener">▶ Открыть в Google Play</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Block City 3D -->
+      <div class="project">
+        <button class="project-btn" onclick="toggle(this)">
+          <span>🎮 Block City 3D — городской sandbox-симулятор</span>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="project-panel">
+          <div class="project-inner">
+            <p><b>Жанр:</b> open-world city sandbox / social sim<br>
+            <b>Платформа:</b> Android (Google Play)</p>
+            <p><b>Моя роль / вклад:</b></p>
+            <ul>
+              <li>Доработка и поддержка существующего кода (багфиксинг, рефакторинг узких мест)</li>
+              <li>Внедрение сезонных ивентов и внутриигровых событий</li>
+              <li>Улучшение игрового взаимодействия: UI/UX, отклик систем, стабильность</li>
+              <li>Оптимизация производительности под широкий парк устройств</li>
+            </ul>
+            <p style="margin-top:10px">
+              <span class="tag">Unity</span><span class="tag">C#</span>
+              <span class="tag">uGUI</span><span class="tag">DOTween</span>
+              <span class="tag">Firebase</span><span class="tag">AdMob</span>
+            </p>
+            <a class="play-link" href="https://play.google.com/store/apps/details?id=com.blockgamesstudio.blockcity3d" target="_blank" rel="noopener">▶ Открыть в Google Play</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= НОВЫЙ РАЗДЕЛ ПОРТФОЛИО ================= -->
+  <section>
+    <h2>Портфолио</h2>
+    
+    <div class="project">
+      <button class="project-btn" onclick="toggle(this)">
+        <span>🎬 Видео и скриншоты проектов</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="project-panel">
+        <div class="project-inner">
+          <p style="margin-bottom: 10px;">Демонстрация игрового процесса и элементы интерфейса из реализованных проектов.</p>
+          
+          <!-- ВИДЕО (Замените demo.mp4 и poster.jpg на свои файлы) -->
+          <div class="video-wrapper">
+            <video controls playsinline poster="https://via.placeholder.com/800x450/181b22/4f8cff?text=Нажмите+Play+для+просмотра">
+              <source src="demo.mp4" type="video/mp4">
+              Ваш браузер не поддерживает встроенное видео.
+            </video>
+          </div>
+
+          <!-- ГАЛЕРЕЯ (Замените ссылки на свои картинки) -->
+          <div class="gallery-wrapper">
+            <img src="https://via.placeholder.com/400x225/181b22/4f8cff?text=Скриншот+1" alt="Скриншот 1">
+            <img src="https://via.placeholder.com/400x225/181b22/4f8cff?text=Скриншот+2" alt="Скриншот 2">
+            <img src="https://via.placeholder.com/400x225/181b22/4f8cff?text=Скриншот+3" alt="Скриншот 3">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ========================================================== -->
+
+  <!-- Блок навыков -->
+  <section class="skills-section">
+    <h2>Навыки</h2>
+    <div class="skills-grid">
+      
+      <div class="skill-card">
+        <h3>Unity</h3>
+        <ul>
+          <li>Unity engine</li>
+          <li>Build size Optimization</li>
+          <li>Custom UI</li>
+          <li>SDK and monetization</li>
+          <li>Addressables</li>
+          <li>Plugins integration</li>
+          <li>Animations</li>
+          <li>Particle system</li>
+          <li>DOTween</li>
+          <li>UniTask</li>
+          <li>uGUI</li>
+          <li><b>DOTS (ECS, Job System, Burst)</b></li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>Code</h3>
+        <ul>
+          <li>C#</li>
+          <li>OOP</li>
+          <li>SOLID</li>
+          <li>Clean Code</li>
+          <li>Zenject</li>
+          <li>Design Pattern</li>
+          <li>MVC, MVA</li>
+          <li>Unit Testing</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>Other tech</h3>
+        <ul>
+          <li>Git / GitLab etc.</li>
+          <li>Client-Server</li>
+          <li>HTTP / Multiplayer</li>
+          <li>CI (Continuous Integration)</li>
+          <li>TeamCity</li>
+          <li>Web (Yandex Games)</li>
+          <li>Steam porting</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>AI Tools</h3>
+        <ul>
+          <li>Claude Code</li>
+          <li>AI Art Generation</li>
+          <li>AI Music Generation</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>Other</h3>
+        <ul>
+          <li>Figma</li>
+          <li>Jira</li>
+          <li>Trello</li>
+          <li>Rider</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>Language</h3>
+        <ul>
+          <li>English (B1)</li>
+          <li>Russian (native)</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    При сохранении в PDF обязательно включите «Фоновая графика» (Background graphics) в настройках печати!
+  </footer>
+
+</div>
+
+<script>
+  function toggle(btn){
+    const proj = btn.closest('.project');
+    proj.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
