@@ -105,64 +105,53 @@
   }
   .play-link:hover{color:#a7f3b7; text-decoration:underline}
 
-  /* ==== СТИЛИ ДЛЯ ВИДЕО ==== */
-  .video-container {
+  /* ==== СТИЛИ ДЛЯ ВИДЕО И ГАЛЕРЕИ (В ОДНУ КОЛОНКУ) ==== */
+  .portfolio-media {
     display: flex;
-    gap: 15px;
-    margin-bottom: 25px;
-    flex-wrap: wrap; /* На мобильных видео будут друг под другом */
-    justify-content: center;
+    flex-direction: column;
+    gap: 25px; /* Расстояние между элементами */
+    align-items: center; /* Центрируем всё по горизонтали */
+    margin-top: 15px;
   }
-  .video-item {
-    flex: 1;
-    min-width: 250px; /* Позволяет вертикальному видео быть уже */
+
+  .video-item, .gallery-item {
+    width: 100%;
+    max-width: 600px; /* Ограничиваем максимальную ширину, чтобы не растягивалось на весь экран */
     background: #000;
     border-radius: 8px;
     overflow: hidden;
     border: 1px solid var(--border);
-    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
   }
+
   .video-item video {
     display: block;
-    max-width: 100%;
-    max-height: 450px; /* Ограничиваем высоту, чтобы вертикальное видео не было гигантским */
     width: 100%;
-    object-fit: contain; /* Вписывает видео целиком без обрезки */
+    height: auto;
     outline: none;
   }
 
-  /* ==== СТИЛИ ДЛЯ ГАЛЕРЕИ (Скриншоты) ==== */
-  .gallery-wrapper {
-    display: grid;
-    /* Даем картинкам много места: на ПК будет 2 колонки, на телефоне 1 */
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
-    gap: 20px;
-  }
-  .gallery-wrapper img {
+  .gallery-item img {
+    display: block;
     width: 100%;
-    height: auto; /* Автоматическая высота сохраняет пропорции */
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-    cursor: zoom-in; /* Курсор в виде лупы */
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    height: auto;
+    border-radius: 8px;
+    cursor: zoom-in;
+    transition: opacity 0.3s;
   }
-  .gallery-wrapper img:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-    box-shadow: 0 8px 25px rgba(79,140,255,0.2);
+  .gallery-item img:hover {
+    opacity: 0.9;
   }
 
   /* ==== СТИЛИ ДЛЯ ЛАЙТБОКСА (Увеличение фото) ==== */
   .lightbox {
-    display: none; /* Скрыто по умолчанию */
+    display: none;
     position: fixed;
     z-index: 1000;
     top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(10, 12, 16, 0.95); /* Темный фон */
+    background: rgba(10, 12, 16, 0.95);
     backdrop-filter: blur(5px);
     justify-content: center;
     align-items: center;
@@ -272,16 +261,14 @@
       background: rgba(79,140,255,.1) !important;
     }
 
-    .video-container, .gallery-wrapper {
+    .portfolio-media {
       break-inside: avoid !important;
       page-break-inside: avoid !important;
     }
-    .gallery-wrapper {
-      grid-template-columns: 1fr 1fr !important; /* В PDF по 2 картинки в ряд */
-    }
-    .gallery-wrapper img {
-      height: auto;
-      border-radius: 8px;
+    
+    .video-item, .gallery-item {
+      max-width: 100% !important; /* На всю ширину листа */
+      margin-bottom: 15px;
     }
 
     section{margin-top:24px}
@@ -500,29 +487,47 @@
         <div class="project-inner">
           <p style="margin-bottom: 15px;">Демонстрация игрового процесса и элементы интерфейса из реализованных проектов.</p>
           
-          <!-- ДВА ВИДЕО (Адаптивные) -->
-          <div class="video-container">
+          <div class="portfolio-media">
+            
+            <!-- ВИДЕО 1 -->
             <div class="video-item">
               <video controls playsinline preload="metadata">
                 <source src="horizontal_games.mp4" type="video/mp4">
-                Ваш браузер не поддерживает встроенное видео.
               </video>
             </div>
+
+            <!-- ВИДЕО 2 -->
             <div class="video-item">
               <video controls playsinline preload="metadata">
                 <source src="vertical_games.mp4" type="video/mp4">
-                Ваш браузер не поддерживает встроенное видео.
               </video>
             </div>
-          </div>
 
-          <!-- ГАЛЕРЕЯ ИЗ 5 ФОТО (Крупные с кликом) -->
-          <div class="gallery-wrapper">
-            <img src="1.jpg" alt="Скриншот 1" onclick="openLightbox(this.src)">
-            <img src="2.jpg" alt="Скриншот 2" onclick="openLightbox(this.src)">
-            <img src="3.jpg" alt="Скриншот 3" onclick="openLightbox(this.src)">
-            <img src="4.jpg" alt="Скриншот 4" onclick="openLightbox(this.src)">
-            <img src="5.jpg" alt="Скриншот 5" onclick="openLightbox(this.src)">
+            <!-- ФОТО 1 -->
+            <div class="gallery-item">
+              <img src="1.jpg" alt="Скриншот 1" onclick="openLightbox(this.src)">
+            </div>
+
+            <!-- ФОТО 2 -->
+            <div class="gallery-item">
+              <img src="2.jpg" alt="Скриншот 2" onclick="openLightbox(this.src)">
+            </div>
+
+            <!-- ФОТО 3 -->
+            <div class="gallery-item">
+              <img src="3.jpg" alt="Скриншот 3" onclick="openLightbox(this.src)">
+            </div>
+
+            <!-- ФОТО 4 -->
+            <div class="gallery-item">
+              <img src="4.jpg" alt="Скриншот 4" onclick="openLightbox(this.src)">
+            </div>
+
+            <!-- ФОТО 5 -->
+            <div class="gallery-item">
+              <img src="5.jpg" alt="Скриншот 5" onclick="openLightbox(this.src)">
+            </div>
+
           </div>
         </div>
       </div>
@@ -635,15 +640,13 @@
     const img = document.getElementById('lightbox-img');
     img.src = src;
     lightbox.classList.add('active');
-    // Блокируем скролл страницы, пока открыто фото
-    document.body.style.overflow = 'hidden'; 
+    document.body.style.overflow = 'hidden'; // Блокируем прокрутку страницы
   }
 
   function closeLightbox() {
     const lightbox = document.getElementById('lightbox');
     lightbox.classList.remove('active');
-    // Возвращаем скролл
-    document.body.style.overflow = ''; 
+    document.body.style.overflow = ''; // Возвращаем прокрутку
   }
 </script>
 </body>
