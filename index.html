@@ -106,25 +106,26 @@
   .play-link:hover{color:#a7f3b7; text-decoration:underline}
 
   /* ==== СТИЛИ ДЛЯ ВИДЕО И ГАЛЕРЕИ ==== */
-  .video-wrapper {
-    position: relative;
-    width: 100%;
-    padding-bottom: 56.25%; /* Соотношение сторон 16:9 */
-    height: 0;
-    overflow: hidden;
-    border-radius: 8px;
-    margin-top: 10px;
-    margin-bottom: 16px;
-    background: #000;
-    border: 1px solid var(--border);
+  .video-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap; /* На мобильных видео будут друг под другом */
   }
-  .video-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
+  .video-item {
+    flex: 1;
+    min-width: 300px; /* Чтобы видео не сжимались слишком сильно */
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .video-item video {
+    display: block;
     width: 100%;
-    height: 100%;
-    border: none;
+    height: auto;
+    outline: none;
   }
   
   .gallery-wrapper {
@@ -236,12 +237,7 @@
       background: rgba(79,140,255,.1) !important;
     }
 
-    /* Фиксы для видео и картинок в PDF */
-    .video-wrapper {
-      break-inside: avoid !important;
-      margin-bottom: 10px;
-    }
-    .gallery-wrapper {
+    .video-container, .gallery-wrapper {
       break-inside: avoid !important;
       page-break-inside: avoid !important;
     }
@@ -464,22 +460,31 @@
       </button>
       <div class="project-panel">
         <div class="project-inner">
-          <p style="margin-bottom: 10px;">Демонстрация игрового процесса и элементы интерфейса из реализованных проектов.</p>
+          <p style="margin-bottom: 15px;">Демонстрация игрового процесса и элементы интерфейса из реализованных проектов.</p>
           
-          <!-- ВИДЕО С GOOGLE ДИСКА -->
-          <div class="video-wrapper">
-            <iframe 
-              src="https://drive.google.com/file/d/14ofnStrLb5B3FTaM2eYGc-wFaS_oL-8L/preview" 
-              allow="autoplay; encrypted-media" 
-              allowfullscreen>
-            </iframe>
+          <!-- ДВА ВИДЕО -->
+          <div class="video-container">
+            <div class="video-item">
+              <video controls playsinline preload="metadata">
+                <source src="horizontal_games.mp4" type="video/mp4">
+                Ваш браузер не поддерживает встроенное видео.
+              </video>
+            </div>
+            <div class="video-item">
+              <video controls playsinline preload="metadata">
+                <source src="vertical_games.mp4" type="video/mp4">
+                Ваш браузер не поддерживает встроенное видео.
+              </video>
+            </div>
           </div>
 
-          <!-- ГАЛЕРЕЯ (Замените ссылки на свои картинки) -->
+          <!-- ГАЛЕРЕЯ ИЗ 5 ФОТО -->
           <div class="gallery-wrapper">
-            <img src="https://via.placeholder.com/400x225/181b22/4f8cff?text=Скриншот+1" alt="Скриншот 1">
-            <img src="https://via.placeholder.com/400x225/181b22/4f8cff?text=Скриншот+2" alt="Скриншот 2">
-            <img src="https://via.placeholder.com/400x225/181b22/4f8cff?text=Скриншот+3" alt="Скриншот 3">
+            <img src="1.jpg" alt="Скриншот 1">
+            <img src="2.jpg" alt="Скриншот 2">
+            <img src="3.jpg" alt="Скриншот 3">
+            <img src="4.jpg" alt="Скриншот 4">
+            <img src="5.jpg" alt="Скриншот 5">
           </div>
         </div>
       </div>
