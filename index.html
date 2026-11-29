@@ -105,18 +105,15 @@
   }
   .play-link:hover{color:#a7f3b7; text-decoration:underline}
 
-  /* ==== СТИЛИ ДЛЯ ВИДЕО И ГАЛЕРЕИ (В ОДНУ КОЛОНКУ) ==== */
-  .portfolio-media {
-    display: flex;
-    flex-direction: column;
-    gap: 25px; /* Расстояние между элементами */
-    align-items: center; /* Центрируем всё по горизонтали */
+  /* ==== СТИЛИ ДЛЯ ВИДЕО И ГАЛЕРЕИ (СЕТКА) ==== */
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+    gap: 15px;
     margin-top: 15px;
   }
-
-  .video-item, .gallery-item {
-    width: 100%;
-    max-width: 600px; /* Ограничиваем максимальную ширину, чтобы не растягивалось на весь экран */
+  
+  .media-item {
     background: #000;
     border-radius: 8px;
     overflow: hidden;
@@ -125,60 +122,38 @@
     justify-content: center;
     align-items: center;
   }
-
-  .video-item video {
+  
+  .media-item video {
     display: block;
     width: 100%;
     height: auto;
+    max-height: 500px; /* Ограничиваем высоту */
+    object-fit: contain; /* Видео не обрезается */
     outline: none;
   }
-
-  .gallery-item img {
+  
+  .media-item img {
     display: block;
     width: 100%;
-    height: auto;
-    border-radius: 8px;
+    height: 100%;
+    object-fit: cover; /* Картинки заполняют блок */
     cursor: zoom-in;
-    transition: opacity 0.3s;
+    transition: transform 0.3s;
   }
-  .gallery-item img:hover {
-    opacity: 0.9;
+  .media-item img:hover {
+    transform: scale(1.05);
   }
 
   /* ==== СТИЛИ ДЛЯ ЛАЙТБОКСА (Увеличение фото) ==== */
   .lightbox {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(10, 12, 16, 0.95);
-    backdrop-filter: blur(5px);
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    display: none; position: fixed; z-index: 1000; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(10, 12, 16, 0.95); backdrop-filter: blur(5px);
+    justify-content: center; align-items: center; flex-direction: column;
+    opacity: 0; transition: opacity 0.3s ease;
   }
-  .lightbox.active {
-    display: flex;
-    opacity: 1;
-  }
-  .lightbox img {
-    max-width: 95%;
-    max-height: 90%;
-    border-radius: 8px;
-    box-shadow: 0 0 30px rgba(0,0,0,0.8);
-    object-fit: contain;
-  }
-  .lightbox-close {
-    position: absolute;
-    top: 20px; right: 30px;
-    color: #fff;
-    font-size: 40px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: color 0.2s;
-  }
+  .lightbox.active { display: flex; opacity: 1; }
+  .lightbox img { max-width: 95%; max-height: 90%; border-radius: 8px; box-shadow: 0 0 30px rgba(0,0,0,0.8); object-fit: contain; }
+  .lightbox-close { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; }
   .lightbox-close:hover { color: var(--accent); }
 
   /* Skills */
@@ -194,89 +169,33 @@
 
   footer{margin-top:40px; text-align:center; color:var(--muted); font-size:12.5px}
 
+  /* Адаптив для мобильных (в одну колонку) */
+  @media (max-width: 768px) {
+    .media-grid { grid-template-columns: 1fr; }
+  }
+
   /* =========================================
      ПРАВИЛА ДЛЯ ГЕНЕРАЦИИ PDF (ПЕЧАТИ)
      ========================================= */
   @media print{
-    * {
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --card2: #1f232c;
-      --text: #e8eaed;
-      --muted: #9aa0a6;
-      --border: #2a2f3a;
-      --accent: #4f8cff;
-    }
-
-    body { 
-      background: var(--bg) !important; 
-      color: var(--text) !important;
-      padding: 20px;
-    }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    :root { --bg: #0f1115; --card: #181b22; --card2: #1f232c; --text: #e8eaed; --muted: #9aa0a6; --border: #2a2f3a; --accent: #4f8cff; }
+    body { background: var(--bg) !important; color: var(--text) !important; padding: 20px; }
     .wrap{padding:0; max-width:100%}
-    
     .btn, .chevron{display:none !important}
-
-    .company, .skill-card { 
-      background: var(--card) !important; 
-      box-shadow: none !important; 
-      border: 1px solid var(--border) !important;
-    }
-    .project {
-      background: var(--card2) !important;
-      border: 1px solid var(--border) !important;
-    }
-
-    .company-header-group, .project, .skills-section, .portfolio-section {
-      break-inside: avoid !important;
-      page-break-inside: avoid !important;
-    }
-
+    .company, .skill-card { background: var(--card) !important; box-shadow: none !important; border: 1px solid var(--border) !important; }
+    .project { background: var(--card2) !important; border: 1px solid var(--border) !important; }
+    .company-header-group, .project, .skills-section, .portfolio-section { break-inside: avoid !important; page-break-inside: avoid !important; }
     h2 { break-after: avoid; page-break-after: avoid; }
-
-    .project-panel {
-      display: block !important; 
-      grid-template-rows: 1fr !important;
-      max-height: none !important;
-    }
-    
-    .project-inner {
-      overflow: visible !important; 
-      padding: 0 16px 16px 16px !important;
-      color: var(--text) !important;
-      opacity: 1 !important;
-    }
-    
+    .project-panel { display: block !important; grid-template-rows: 1fr !important; max-height: none !important; }
+    .project-inner { overflow: visible !important; padding: 0 16px 16px 16px !important; color: var(--text) !important; opacity: 1 !important; }
     a { color: var(--accent) !important; text-decoration: none; }
     .play-link { color: #7ee787 !important; }
-    
-    .tag {
-      color: var(--accent) !important; 
-      border-color: rgba(79,140,255,.3) !important; 
-      background: rgba(79,140,255,.1) !important;
-    }
-
-    .portfolio-media {
-      break-inside: avoid !important;
-      page-break-inside: avoid !important;
-    }
-    
-    .video-item, .gallery-item {
-      max-width: 100% !important; /* На всю ширину листа */
-      margin-bottom: 15px;
-    }
-
+    .tag { color: var(--accent) !important; border-color: rgba(79,140,255,.3) !important; background: rgba(79,140,255,.1) !important; }
+    .media-grid { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .media-item img { height: auto; }
     section{margin-top:24px}
-    
-    .skills-grid {
-      grid-template-columns: repeat(3, 1fr) !important;
-      gap: 16px !important;
-    }
+    .skills-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 16px !important; }
     .skill-card h3 { color: var(--accent) !important; }
     .skill-card ul { color: var(--text) !important; font-size: 13px !important; }
   }
@@ -487,44 +406,44 @@
         <div class="project-inner">
           <p style="margin-bottom: 15px;">Демонстрация игрового процесса и элементы интерфейса из реализованных проектов.</p>
           
-          <div class="portfolio-media">
+          <div class="media-grid">
             
-            <!-- ВИДЕО 1 -->
-            <div class="video-item">
+            <!-- ВИДЕО 1 (Горизонтальное) -->
+            <div class="media-item">
               <video controls playsinline preload="metadata">
                 <source src="horizontal_games.mp4" type="video/mp4">
               </video>
             </div>
 
-            <!-- ВИДЕО 2 -->
-            <div class="video-item">
+            <!-- ВИДЕО 2 (Вертикальное) -->
+            <div class="media-item">
               <video controls playsinline preload="metadata">
                 <source src="vertical_games.mp4" type="video/mp4">
               </video>
             </div>
 
-            <!-- ФОТО 1 -->
-            <div class="gallery-item">
+            <!-- КАРТИНКА 1 (Вертикальная, магазин) -->
+            <div class="media-item">
               <img src="1.jpg" alt="Скриншот 1" onclick="openLightbox(this.src)">
             </div>
 
-            <!-- ФОТО 2 -->
-            <div class="gallery-item">
+            <!-- КАРТИНКА 2 (Горизонтальная, Merge Blast) -->
+            <div class="media-item">
               <img src="2.jpg" alt="Скриншот 2" onclick="openLightbox(this.src)">
             </div>
 
-            <!-- ФОТО 3 -->
-            <div class="gallery-item">
+            <!-- КАРТИНКА 3 -->
+            <div class="media-item">
               <img src="3.jpg" alt="Скриншот 3" onclick="openLightbox(this.src)">
             </div>
 
-            <!-- ФОТО 4 -->
-            <div class="gallery-item">
+            <!-- КАРТИНКА 4 -->
+            <div class="media-item">
               <img src="4.jpg" alt="Скриншот 4" onclick="openLightbox(this.src)">
             </div>
 
-            <!-- ФОТО 5 -->
-            <div class="gallery-item">
+            <!-- КАРТИНКА 5 -->
+            <div class="media-item">
               <img src="5.jpg" alt="Скриншот 5" onclick="openLightbox(this.src)">
             </div>
 
