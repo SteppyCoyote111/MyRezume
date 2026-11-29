@@ -235,7 +235,6 @@
     .video-wrapper {
       break-inside: avoid !important;
       margin-bottom: 10px;
-      /* В PDF видео будет выглядеть как статичная обложка (Poster) */
     }
     .gallery-wrapper {
       break-inside: avoid !important;
@@ -449,7 +448,7 @@
     </div>
   </section>
 
-  <!-- ================= НОВЫЙ РАЗДЕЛ ПОРТФОЛИО ================= -->
+  <!-- ================= РАЗДЕЛ ПОРТФОЛИО ================= -->
   <section class="portfolio-section">
     <h2>Портфолио</h2>
     
@@ -462,10 +461,10 @@
         <div class="project-inner">
           <p style="margin-bottom: 10px;">Демонстрация игрового процесса и элементы интерфейса из реализованных проектов.</p>
           
-          <!-- ВИДЕО -->
+          <!-- ВИДЕО (Ссылка через GitHub Media Proxy) -->
           <div class="video-wrapper">
-            <video controls playsinline poster="https://via.placeholder.com/800x450/181b22/4f8cff?text=Нажмите+Play+для+просмотра">
-              <source src="22000856074976.mp4" type="video/mp4">
+            <video controls playsinline preload="metadata">
+              <source src="https://media.githubusercontent.com/media/SteppyCoyote111/MyRezume/main/22000856074976.mp4" type="video/mp4">
               Ваш браузер не поддерживает встроенное видео.
             </video>
           </div>
