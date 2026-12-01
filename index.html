@@ -360,13 +360,9 @@ const PROJECTS = [
     ],
     tags: ["Unity","C#","Addressables","URP","Firebase","AdMob"],
     store: "https://play.google.com/store/apps/details?id=com.blockgamesstudio.blockworld3d",
-    sections: [
-      { title: "Строительство", dir: "6_block_builder", video: "6_block_builder.mp4", orient: "landscape",
-        shots: ["1.png","2.png","3.png","6.jpg","7.jpg","8.jpg",
-                "3_placing.png","4_bungalow_built.png","4_night_well.png","5_bungalow_close.png"] },
-      { title: "Исследование мира", dir: "7_block_explore", video: "7_block_explore.mp4", orient: "landscape",
-        shots: ["1.jpg","3.jpg","4.jpg","5.jpg","6.jpg","2_inside.png"] }
-    ]
+    sections: [{ dir: "6_block_builder", video: "6_block_builder.mp4", orient: "landscape",
+      shots: ["1.png","2.png","3.png","6.jpg","7.jpg","8.jpg",
+              "3_placing.png","4_bungalow_built.png","4_night_well.png","5_bungalow_close.png"] }]
   },
   {
     id: "block-city-3d", exp: true, big: true,
@@ -381,12 +377,21 @@ const PROJECTS = [
     ],
     tags: ["Unity","C#","uGUI","DOTween","Firebase","AdMob"],
     store: "https://play.google.com/store/apps/details?id=com.blockgamesstudio.blockcity3d",
-    sections: [{ dir: "8_good_city", video: "8_city_builder.mp4", orient: "portrait",
-      shots: ["3.jpg","4.jpg","5.jpg","6.jpg","1_city.png","2_business_center.png"] }]
+    sections: [{ dir: "7_block_explore", video: "7_block_explore.mp4", orient: "landscape",
+      shots: ["1.jpg","3.jpg","4.jpg","5.jpg","6.jpg","2_inside.png"] }]
   },
   /* ---- Проекты, которых нет в «Опыте работы»: допишите описание сами ---- */
   {
-    id: "merge-blast", big: true,
+    id: "city-of-good-deeds",
+    title: "City of Good Deeds", subtitle: "городской симулятор",
+    meta: "Android · Unity",
+    bullets: [],
+    tags: ["Unity","C#"],
+    sections: [{ dir: "8_good_city", video: "8_city_builder.mp4", orient: "portrait",
+      shots: ["3.jpg","4.jpg","5.jpg","6.jpg","1_city.png","2_business_center.png"] }]
+  },
+  {
+    id: "merge-blast",
     title: "Merge Blast", subtitle: "аркада",
     meta: "Android · Unity",
     bullets: [],
@@ -395,7 +400,7 @@ const PROJECTS = [
       shots: ["5.jpg","1_balls_16.png","2_laser.png","3_big_balls.png","4_victory.png"] }]
   },
   {
-    id: "racing", big: true,
+    id: "racing",
     title: "Racing", subtitle: "гонки",
     meta: "Android · Unity",
     bullets: [],
