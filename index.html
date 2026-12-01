@@ -103,7 +103,12 @@
   .p-nav a, .p-nav button{color:var(--muted); background:none; border:none; font:inherit; cursor:pointer; text-decoration:none; padding:0}
   .p-nav a:hover, .p-nav button:hover{color:var(--text)}
   .p-nav .pn{display:flex; gap:20px}
-  .p-head{margin:36px 0 32px; max-width:820px}
+  .p-top{margin:36px 0 32px}
+  .p-top.with-video{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:48px; align-items:start}
+  .side-video{position:sticky; top:76px}
+  .side-video video{display:block; height:min(680px, calc(100vh - 175px)); width:auto; max-width:100%;
+    background:#000; border-radius:12px; border:1px solid var(--line)}
+  .p-head{max-width:820px}
   .p-head h1{font-family:var(--head); font-weight:700; font-size:clamp(36px,6vw,60px); line-height:1.08; margin:0}
   .p-head .meta{color:var(--muted); margin-top:8px}
   .p-head ul{list-style:none; padding:0; margin:20px 0 0}
@@ -119,7 +124,7 @@
   .feed.landscape .shot.hero-shot{grid-column:1 / -1}
   .feed.portrait{grid-template-columns:repeat(5,1fr)}
   .feed .video-row{grid-column:1 / -1; display:flex; justify-content:center}
-  .feed.portrait .video-row video{max-height:720px; width:auto; max-width:100%}
+  .feed .video-row video{max-height:calc(100vh - 100px); width:auto; max-width:100%}
   .shot{padding:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#000; cursor:zoom-in}
   .shot img{width:100%; height:100%; object-fit:cover; transition:transform .3s}
   .shot:hover img{transform:scale(1.03)}
@@ -141,6 +146,9 @@
   .lb .count{position:absolute; bottom:18px; left:0; right:0; text-align:center; color:var(--muted); font-size:13px}
 
   @media (max-width:900px){
+    .p-top.with-video{grid-template-columns:1fr; gap:24px}
+    .side-video{position:static; display:flex; justify-content:center}
+    .side-video video{height:min(600px, calc(100vh - 140px))}
     .grid{grid-template-columns:1fr 1fr}
     .card, .card.big{grid-column:span 1}
     .reel{grid-template-columns:1fr}
@@ -449,17 +457,21 @@ function renderProject(i) {
   current = i;
   const p = PROJECTS[i];
   gallery = [];
-  let html = `<div class="p-head">
+  const videoTag = s => `<video controls playsinline loop preload="auto" src="${encodeURI("Edited videos/" + s.video)}"></video>`;
+  // Вертикальное видео первого раздела ставим справа от текста
+  const first = p.sections[0];
+  const sideVideo = first.video && first.orient === "portrait";
+  let html = `<div class="p-top${sideVideo ? " with-video" : ""}"><div class="p-head">
     <h1>${esc(p.title)}</h1>
     <div class="meta">${esc(p.subtitle)} · ${esc(p.meta)}</div>
     ${p.bullets.length ? `<ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
     <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
     ${p.store ? `<div class="links"><a class="btn play" href="${p.store}" target="_blank" rel="noopener">▶ Открыть в Google Play ↗</a></div>` : ""}
-  </div>`;
-  p.sections.forEach(s => {
+  </div>${sideVideo ? `<div class="side-video">${videoTag(first)}</div>` : ""}</div>`;
+  p.sections.forEach((s, si) => {
     if (s.title) html += `<div class="sub">${esc(s.title)}</div>`;
     html += `<div class="feed ${s.orient}">`;
-    if (s.video) html += `<div class="video-row"><video controls playsinline loop preload="auto" src="${encodeURI("Edited videos/" + s.video)}"></video></div>`;
+    if (s.video && !(sideVideo && si === 0)) html += `<div class="video-row">${videoTag(s)}</div>`;
     s.shots.forEach((f, k) => {
       const src = img(s.dir, f);
       const hero = s.orient === "landscape" && k === 0 ? " hero-shot" : "";
