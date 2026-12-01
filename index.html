@@ -412,7 +412,6 @@ const PROJECTS = [
 ];
 
 const img = (dir, f) => encodeURI("Rezume/" + dir + "/" + f);
-const vid = f => encodeURI("Edited videos/" + f) + "#t=0.5";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ---------- Карточки на главной ---------- */
@@ -460,7 +459,7 @@ function renderProject(i) {
   p.sections.forEach(s => {
     if (s.title) html += `<div class="sub">${esc(s.title)}</div>`;
     html += `<div class="feed ${s.orient}">`;
-    if (s.video) html += `<div class="video-row"><video controls playsinline preload="metadata" src="${vid(s.video)}"></video></div>`;
+    if (s.video) html += `<div class="video-row"><video controls playsinline loop preload="auto" src="${encodeURI("Edited videos/" + s.video)}"></video></div>`;
     s.shots.forEach((f, k) => {
       const src = img(s.dir, f);
       const hero = s.orient === "landscape" && k === 0 ? " hero-shot" : "";
@@ -479,7 +478,34 @@ function renderProject(i) {
   const body = document.getElementById("pBody");
   body.innerHTML = html;
   body.querySelectorAll(".shot").forEach(b => b.onclick = () => lbOpen(+b.dataset.g));
+  autoplayVideos(body);
   document.title = p.title + " — Жбанов Максим";
+}
+
+/* ---------- Автозапуск видео: громкость 20%, по кругу ----------
+   Браузеры не дают включить звук без клика по странице. Если человек
+   открыл проект прямой ссылкой, видео стартует без звука, а звук (20%)
+   включится при первом клике или нажатии клавиши. */
+const VIDEO_VOLUME = 0.2;
+function autoplayVideos(root) {
+  const videos = [...root.querySelectorAll("video")];
+  videos.forEach(v => {
+    v.volume = VIDEO_VOLUME;
+    v.muted = false;
+    v.play().catch(() => {
+      v.muted = true;
+      v.play().catch(() => {});
+      const unmute = () => {
+        if (v.isConnected) { v.muted = false; v.volume = VIDEO_VOLUME; if (v.paused && !v.dataset.stopped) v.play().catch(() => {}); }
+        document.removeEventListener("pointerdown", unmute, true);
+        document.removeEventListener("keydown", unmute, true);
+      };
+      document.addEventListener("pointerdown", unmute, true);
+      document.addEventListener("keydown", unmute, true);
+    });
+    v.addEventListener("pause", () => { v.dataset.stopped = "1"; });
+    v.addEventListener("play", () => { delete v.dataset.stopped; });
+  });
 }
 
 document.getElementById("pPrev").onclick = () => go((current - 1 + PROJECTS.length) % PROJECTS.length);
